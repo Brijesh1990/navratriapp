@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navratri Mataji Dynamic Gallery app : created by Brijesh</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f8f1ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .gallery {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: center;
+    width: 400px;
+  }
+  img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: opacity 0.6s ease;
+    cursor: pointer;
+  }
+  h2 {
+    margin: 12px 0 8px;
+    color: #7b1fa2;
+  }
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+  }
+  .controls {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #9c27b0;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button:hover { background: #7b1fa2; }
+</style>
+</head>
+<body>
+  
+  <div class="gallery">
+    
+    <img id="deviPhoto" src="" alt="Mataji" />
+    <h2 id="deviName"></h2>
+    <p id="deviInfo"></p>
+    <div class="controls">
+      <button id="prev">⟨ Prev</button>
+      <button id="next">Next ⟩</button>
+    </div>
+  </div>
+
+<script>
+  // 🪔 Mataji data (each has 2 photo links so they can alternate)
+  // Replace these URLs with actual Devi Mata images
+  const devis = [
+    {name:"Shailaputri", info:"Day 1 — Goddess of strength", photos:["https://i.pinimg.com/736x/95/36/bf/9536bfa9576545c0d6cad6fa33dcae27.jpg","https://via.placeholder.com/400x280/ff99aa?text=Shailaputri+2"]},
+    {name:"Brahmacharini", info:"Day 2 — Goddess of penance", photos:["https://png.pngtree.com/png-clipart/20220924/original/pngtree-brahmacharini-ji-goddess-durga-happy-navratri-forms-of-mata-devi-png-image_8630186.png","https://via.placeholder.com/400x280/ffb347?text=Brahmacharini+2"]},
+    {name:"Chandraghanta", info:"Day 3 — Goddess of bravery", photos:["https://i0.wp.com/wordzz.com/wp-content/uploads/durga-maa/durga-png/done/4-Kushmandha.png?fit=1286%2C1600&ssl=1","https://via.placeholder.com/400x280/ffff66?text=Chandraghanta+2"]},
+    {name:"Kushmanda", info:"Day 4 — Goddess of creation", photos:["https://i.pinimg.com/736x/15/0e/44/150e4499c02c10bb52c2222050ff8f53.jpg","https://via.placeholder.com/400x280/76ff7a?text=Kushmanda+2"]},
+    {name:"Skandamata", info:"Day 5 — Goddess of motherhood", photos:["https://wordzz.com/goddess-navdurga-transparent-images/5-skandmata/","https://via.placeholder.com/400x280/b0b0b0?text=Skandamata+2"]},
+    {name:"Katyayani", info:"Day 6 — Goddess of valor", photos:["https://i.pinimg.com/736x/d6/6e/3c/d66e3c559a36a51949d41c8a9ac9a180.jpg","https://via.placeholder.com/400x280/ff9248?text=Katyayani+2"]},
+    {name:"Kalaratri", info:"Day 7 — Goddess of protection", photos:["https://i.pinimg.com/originals/97/fd/de/97fddeb1e8b2d552784c6f4f05f261e7.jpg","https://via.placeholder.com/400x280/9b59b6?text=Kalaratri+2"]},
+    {name:"Mahagauri", info:"Day 8 — Goddess of purity", photos:["https://i.pinimg.com/564x/b5/65/b2/b565b2ba71c9d6456de9a7678a5a077f.jpg","https://via.placeholder.com/400x280/e9ecef?text=Mahagauri+2"]},
+    {name:"Siddhidatri", info:"Day 9 — Goddess of perfection", photos:["https://png.pngtree.com/png-clipart/20240619/original/pngtree-vector-design-of-vintage-statue-indian-goddess-siddhidatri-sculpture-one-avatar-png-image_15369452.png","https://via.placeholder.com/400x280/779ecb?text=Siddhidatri+2"]},
+  ];
+
+  let currentIndex = 0;
+  let photoIndex = 0;
+
+  const photoEl = document.getElementById('deviPhoto');
+  const nameEl = document.getElementById('deviName');
+  const infoEl = document.getElementById('deviInfo');
+
+  function showDevi(index) {
+    const devi = devis[index];
+    nameEl.textContent = devi.name;
+    infoEl.textContent = devi.info;
+    photoEl.src = devi.photos[photoIndex % devi.photos.length];
+  }
+
+  // toggle photo when image is clicked
+  photoEl.addEventListener('click', () => {
+    photoIndex++;
+    showDevi(currentIndex);
+  });
+
+  document.getElementById('prev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + devis.length) % devis.length;
+    photoIndex = 0;
+    showDevi(currentIndex);
+  });
+
+  document.getElementById('next').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % devis.length;
+    photoIndex = 0;
+    showDevi(currentIndex);
+  });
+
+  // initialize
+  showDevi(currentIndex);
+</script>
+</body>
+</html>
